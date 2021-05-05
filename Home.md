@@ -15,9 +15,9 @@ On successful client authentication, both client and server share a common secre
 Both the registration and online login procedures put out an `export_key` to the client only.
 
 # Table of Contents
+[Registration](https://github.com/bytemare/opaque/wiki/Registration)
 
-  [Registration]()
-  [Authentication]()
+[Authentication](https://github.com/bytemare/opaque/wiki/Online-Login-and-Authenticated-Key-Exchange)
 
 
 
