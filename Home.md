@@ -14,89 +14,10 @@ On successful client authentication, both client and server share a common secre
 
 Both the registration and online login procedures put out an `export_key` to the client only.
 
-## Protocol Flow 
+# Table of Contents
 
-### Registration
-
-The registration consists of the 3 messages sent between the client and the server, initiated by the client.
-
-     Client                                         Server
-    ------------------------------------------------------
-    (request, blind) = CreateRegistrationRequest(password)
-
-                           request
-                 ------------------------->
-
-    (response, oprf_key) = CreateRegistrationResponse(request,
-                             server_public_key,
-                             credential_identifier,
-                             oprf_seed)
-
-                           response
-                 <-------------------------
-
-    (record, export_key) = FinalizeRequest(client_private_key,
-                                           password,
-                                           blind,
-                                           response)
-
-                           record
-                 ------------------------->
-
-#### CreateRegistrationRequest
-
-todo
-
-#### CreateRegistrationResponse
-
-todo
-
-#### FinalizeRequest
-
-todo
-
-### Online Login and Authenticated Key Exchange
-
-Client                                         Server
-    ------------------------------------------------------
-     ke1 = ClientInit(client_identity, password, client_info)
-
-                            ke1
-                 ------------------------->
-
-     ke2 = ServerInit(server_identity, server_private_key,
-                       server_public_key, record,
-                       credential_identifier, oprf_seed, ke1)
-
-                            ke2
-                 <-------------------------
-
-       (ke3,
-       server_info,
-       session_key,
-       export_key) = ClientFinish(password, client_identity,
-                                 server_identity, ke2)
-
-                            ke3
-                 ------------------------->
-
-                          session_key = ServerFinish(ke3)
-
-#### ClientInit
-
-todo
-
-#### ServerInit
-
-todo
-
-#### ClientFinish
-
-todo
-
-#### ServerFinish
-
-todo
+  [Registration]()
+  [Authentication]()
 
 
 
