@@ -16,8 +16,6 @@ Both the registration and online login procedures put out an `export_key` to the
 
 # Table of Contents
 
-[Protocol Flows and Messages]()
-
 [Parameters]()
 
 [Registration](https://github.com/bytemare/opaque/wiki/Registration)
