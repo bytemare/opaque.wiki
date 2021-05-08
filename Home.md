@@ -16,12 +16,9 @@ Both the registration and online login procedures put out an `export_key` to the
 
 # Table of Contents
 
-[Parameters](https://github.com/bytemare/opaque/wiki/Configuration)
+[Configuration](https://github.com/bytemare/opaque/wiki/Configuration)
 
 [Registration](https://github.com/bytemare/opaque/wiki/Registration)
 
 [Authentication](https://github.com/bytemare/opaque/wiki/Online-Login-and-Authenticated-Key-Exchange)
-
-[Security Considerations]()
-
 
