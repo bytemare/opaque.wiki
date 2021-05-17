@@ -1,26 +1,34 @@
 OPAQUE-3DH is currently parameterized with a tuple (OPRF, KDF, MAC, Hash, MHF, EnvelopeMode, Group)
 
-**OPRF**
+A shorter representation could be (OPRF, Hash, MHF, EnvelopeMode), given that some parameters are the same.
 
-designates an OPRF ciphersuite used in the base mode. Default is Ristretto255-SHA512.
+| Prime-order Groups | Hashing    | Memory-Hard Functions | Envelope Mode |
+|---|---|---|---|
+| <li>Ristretto255</li><li>P256</li><li>P384</li><li>P384</li> | <li>SHA2-256</li><li>SHA2-512</li><li>SHA3-256</li><li>SHA3-256</li> | <li>Argon2id</li><li>Scrypt</li><li>PBKDF2Sha512</li><li>Bcrypt</li> | <li>Internal</li><li>External</li> |
 
-**Group**
+## Prime-order Groups
+
+### OPRF
+
+designates an OPRF ciphersuite (a group + hashing to curve algorithm) used in the base mode. Default is Ristretto255-SHA512.
+
+### Group
 
 identifies the prime-order group to be used for the 3DH-AKE. It's usually the same as the one in the OPRF ciphersuite. Default is Ristretto255.
+
+## Hashing
 
 **KDF, MAC, and Hash**
 
 are hash function identifiers. These are defined separately for finer tunability, but they are usually all the same. Defaults are HKDF for KDF, and HMAC for MAC, and all three over SHA-512.
 
-**MHF**
+## Memory-hard functions
 
-is the memory-hard function that will be executed on the client. Default is Scrypt(32768,8,1).
+The memory-hard function that will be executed on the client. Default is Scrypt(32768,8,1).
 
-**EnvelopeMode**
+## Envelope Modes
 
-identifies the mode used for the client envelope. The `external` mode allows applications to import the client keys to be used in the AKE, whereas the `internal` manages key creation internally. Default is `internal`.
-
-A shorter representation could be (OPRF, Hash, MHF, EnvelopeMode), given that some parameters are the same.
+The mode used for the client envelope. The `external` mode allows applications to import the client keys to be used in the AKE, whereas the `internal` manages key creation internally. Default is `internal`.
 
 # Usage
 
