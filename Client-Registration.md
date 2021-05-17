@@ -1,5 +1,3 @@
-# Registration
-
 The registration consists of the 3 messages sent between the client and the server, initiated by the client.
 
      Client                                         Server
