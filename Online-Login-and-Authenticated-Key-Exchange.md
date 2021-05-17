@@ -1,5 +1,3 @@
-# Online Login and Authenticated Key Exchange
-
      Client                                         Server
     ------------------------------------------------------
      ke1 = client.Init(client_identity, password, client_info)
