@@ -21,19 +21,3 @@
                  ------------------------->
 
                           session_key = server.Finish(ke3)
-
-## ClientInit
-
-todo
-
-## ServerInit
-
-todo
-
-## ClientFinish
-
-todo
-
-## ServerFinish
-
-todo
