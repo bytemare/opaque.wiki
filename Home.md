@@ -4,7 +4,7 @@ For the full protocol definitions please refer to [the IETF draft](https://datat
 
 ## Protocol Overview
 
-OPAQUE is a 3-message authentication protocol. It used 3 messages for client credential registrations, and 3 messages for online authentication.
+OPAQUE is a 3-message authentication protocol. It uses 3 messages for client credential registrations, and 3 messages for online authentication.
 
 The client only needs a password, and the server will store a so-called _verifier_ that contains a public key.
 
