@@ -1,8 +1,8 @@
-OPAQUE-3DH is currently parameterized with a tuple (OPRF, KDF, MAC, Hash, MHF, EnvelopeMode, Group)
+OPAQUE-3DH is currently parameterized with a tuple (OPRF, KDF, MAC, Hash, KSF, Group)
 
-A shorter representation could be (OPRF, Hash, MHF, EnvelopeMode), given that some parameters are the same.
+A shorter representation could be (OPRF, Hash, MHF, KSF), given that some parameters are the same.
 
-| Prime-order Groups | Hashing    | Memory-Hard Functions | Envelope Mode |
+| Prime-order Groups | Hashing    | Key-Stretching Functions | Envelope Mode |
 |---|---|---|---|
 | <li>Ristretto255</li><li>P256</li><li>P384</li><li>P384</li> | <li>SHA2-256</li><li>SHA2-512</li><li>SHA3-256</li><li>SHA3-256</li> | <li>Argon2id</li><li>Scrypt</li><li>PBKDF2Sha512</li><li>Bcrypt</li> | <li>Internal</li><li>External</li> |
 
@@ -22,13 +22,9 @@ identifies the prime-order group to be used for the 3DH-AKE. It's usually the sa
 
 are hash function identifiers. These are defined separately for finer tunability, but they are usually all the same. Defaults are HKDF for KDF, and HMAC for MAC, and all three over SHA-512.
 
-## Memory-hard functions
+## Key-Stretching functions
 
-The memory-hard function that will be executed on the client. Default is Scrypt(32768,8,1).
-
-## Envelope Modes
-
-The mode used for the client envelope. The `external` mode allows applications to import the client keys to be used in the AKE, whereas the `internal` manages key creation internally. Default is `internal`.
+The key-stretching function that will be executed on the client. Default is Scrypt(32768,8,1).
 
 # Usage
 
@@ -42,7 +38,7 @@ import "github.com/bytemare/opaque"
 conf := opaque.DefaultConfiguration()
 ```
 
-Or you can brew your own configuration with the 
+Or you can brew your own configuration like the following:
 
 ```Go
 import (
@@ -58,7 +54,6 @@ conf := &opaque.Configuration{
 	  MAC:             hash.SHA512,
 	  Hash:            hash.SHA512,
 	  MHF:             mhf.Scrypt,
-	  Mode:            opaque.Internal,
 	  AKEGroup:        ciphersuite.P256Sha256,
 	  NonceLen:        32,
 	}
